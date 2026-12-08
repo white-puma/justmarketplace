@@ -1,0 +1,47 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the extension zip and publish a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches manifest.json
+        run: |
+          manifest_version=$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')
+          if [ "v${manifest_version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match manifest.json version ${manifest_version}"
+            exit 1
+          fi
+
+      - name: Check JavaScript syntax
+        run: for f in src/*.js popup/*.js; do node --check "$f"; done
+
+      - name: Build zip
+        id: build
+        run: echo "zip=$(./scripts/build.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          ## Install
+
+          1. Download **$(basename "${{ steps.build.outputs.zip }}")** below and unzip it.
+          2. Open \`chrome://extensions\` (Chrome) or \`brave://extensions\` (Brave).
+          3. Turn on **Developer mode**, click **Load unpacked**, and pick the unzipped \`just-marketplace\` folder.
+
+          See the [changelog](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/CHANGELOG.md) for what changed.
+          NOTES
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.build.outputs.zip }}" \
+            --title "Just Marketplace ${GITHUB_REF_NAME}" \
+            --notes-file notes.md

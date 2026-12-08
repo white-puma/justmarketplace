@@ -2,32 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
   <title>Just Marketplace</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
-    <img src="../icons/icon48.png" alt="" width="28" height="28">
-    <h1>Just Marketplace</h1>
+    <img src="../icons/icon48.png" alt="" width="32" height="32">
+    <div class="title">
+      <h1>Just Marketplace</h1>
+      <span id="status" class="status">Active</span>
+    </div>
   </header>
 
-  <label class="row">
-    <span class="text">
-      <strong>Block Facebook</strong>
-      <small>Everything except Marketplace is blocked.</small>
-    </span>
-    <input type="checkbox" id="enabled" class="switch">
-  </label>
+  <section class="card">
+    <label class="row">
+      <span class="text">
+        <strong>Block Facebook</strong>
+        <small>Only Marketplace is allowed.</small>
+      </span>
+      <input type="checkbox" id="enabled" class="switch" role="switch">
+    </label>
 
-  <label class="row" id="messengerRow">
-    <span class="text">
-      <strong>Allow Messenger</strong>
-      <small>Keep Messenger open so you can reply to buyers and sellers. Turn off to block it; the Marketplace inbox still works.</small>
-    </span>
-    <input type="checkbox" id="allowMessenger" class="switch">
-  </label>
+    <label class="row" id="messengerRow">
+      <span class="text">
+        <strong>Allow Messenger</strong>
+        <small>Chat with buyers and sellers. When off, the Marketplace inbox still works.</small>
+      </span>
+      <input type="checkbox" id="allowMessenger" class="switch" role="switch">
+    </label>
+  </section>
 
   <button id="open" type="button">Open Marketplace</button>
+
+  <footer>
+    <span id="version"></span>
+    <a href="https://github.com/white-puma/justmarketplace" target="_blank" rel="noopener">GitHub</a>
+  </footer>
 
   <script src="../src/rules.js"></script>
   <script src="popup.js"></script>

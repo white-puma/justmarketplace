@@ -6,10 +6,14 @@
   "description": "Blocks everything on Facebook except Marketplace. Optionally keeps Messenger usable for Marketplace chats.",
   "icons": {
     "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage", "declarativeNetRequest"],
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
   "host_permissions": [
     "*://*.facebook.com/*",
     "*://*.messenger.com/*"
@@ -19,9 +23,17 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://*.facebook.com/*", "*://*.messenger.com/*"],
-      "js": ["src/rules.js", "src/content.js"],
-      "css": ["src/content.css"],
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*"
+      ],
+      "js": [
+        "src/rules.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }
@@ -31,8 +43,11 @@
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
-  }
+  },
+  "homepage_url": "https://github.com/white-puma/justmarketplace",
+  "minimum_chrome_version": "110"
 }
