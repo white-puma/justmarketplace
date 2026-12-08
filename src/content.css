@@ -1,0 +1,22 @@
+/* Page is about to be redirected: don't flash blocked content. */
+html.jm-blocked body {
+  visibility: hidden !important;
+}
+
+/* Navigation links to blocked areas (marked by content.js). */
+html.jm-active [data-jm-hidden] {
+  display: none !important;
+}
+
+/* Notifications bell in the top bar (English UI label). */
+html.jm-active [role="banner"] [aria-label^="Notifications"],
+html.jm-active [role="banner"] a[href*="/notifications"] {
+  display: none !important;
+}
+
+/* With Messenger off: the Messenger button in the top bar and pop-up chat windows. */
+html.jm-no-messenger [role="banner"] [aria-label="Messenger"],
+html.jm-no-messenger [role="banner"] [aria-label^="Chats"],
+html.jm-no-messenger [aria-label="New message"] {
+  display: none !important;
+}

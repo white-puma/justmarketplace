@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Just Marketplace</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <h1>Just Marketplace</h1>
+  </header>
+
+  <label class="row">
+    <span class="text">
+      <strong>Block Facebook</strong>
+      <small>Everything except Marketplace is blocked.</small>
+    </span>
+    <input type="checkbox" id="enabled" class="switch">
+  </label>
+
+  <label class="row" id="messengerRow">
+    <span class="text">
+      <strong>Allow Messenger</strong>
+      <small>Keep Messenger open so you can reply to buyers and sellers. Turn off to block it; the Marketplace inbox still works.</small>
+    </span>
+    <input type="checkbox" id="allowMessenger" class="switch">
+  </label>
+
+  <button id="open" type="button">Open Marketplace</button>
+
+  <script src="../src/rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
