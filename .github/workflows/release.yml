@@ -1,12 +1,19 @@
 name: Release
 
-# Push a tag like v1.0.0 to build the extension zip and publish a GitHub Release.
+# Builds the extension zip and attaches it to a GitHub Release. Runs when:
+#   - a release is published on GitHub (Releases > Draft a new release), or
+#   - a tag like v1.0.0 is pushed (a release is created for it).
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
 
 jobs:
   release:
@@ -29,19 +36,30 @@ jobs:
         id: build
         run: echo "zip=$(./scripts/build.sh)" >> "$GITHUB_OUTPUT"
 
-      - name: Create GitHub Release
+      - name: Attach zip to the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          ZIP: ${{ steps.build.outputs.zip }}
         run: |
-          cat > notes.md <<NOTES
+          if gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "${ZIP}" --clobber
+            # Fill in install notes if the release was published without any.
+            if [ -z "$(gh release view "${GITHUB_REF_NAME}" --json body --jq .body)" ]; then
+              needs_notes=1
+            fi
+          else
+            gh release create "${GITHUB_REF_NAME}" "${ZIP}" --title "Just Marketplace ${GITHUB_REF_NAME}" --notes ""
+            needs_notes=1
+          fi
+          if [ -n "${needs_notes:-}" ]; then
+            cat > notes.md <<NOTES
           ## Install
 
-          1. Download **$(basename "${{ steps.build.outputs.zip }}")** below and unzip it.
+          1. Download **$(basename "${ZIP}")** below and unzip it.
           2. Open \`chrome://extensions\` (Chrome) or \`brave://extensions\` (Brave).
           3. Turn on **Developer mode**, click **Load unpacked**, and pick the unzipped \`just-marketplace\` folder.
 
           See the [changelog](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/CHANGELOG.md) for what changed.
           NOTES
-          gh release create "${GITHUB_REF_NAME}" "${{ steps.build.outputs.zip }}" \
-            --title "Just Marketplace ${GITHUB_REF_NAME}" \
-            --notes-file notes.md
+            gh release edit "${GITHUB_REF_NAME}" --notes-file notes.md
+          fi
