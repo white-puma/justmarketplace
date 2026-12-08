@@ -113,13 +113,15 @@ Clone the repository and use **Load unpacked** on the repository folder itself. 
 
 1. Update `version` in `manifest.json` (for example `1.1.0`) and add an entry to `CHANGELOG.md`.
 2. Merge to `main`.
-3. Tag the release and push the tag:
-   ```sh
-   git tag v1.1.0
-   git push origin v1.1.0
-   ```
+3. Publish the release, either way:
+   - On GitHub, go to **Releases → Draft a new release**, type the tag `v1.1.0` (choose "Create new tag on publish"), and click **Publish release**.
+   - Or push a tag:
+     ```sh
+     git tag v1.1.0
+     git push origin v1.1.0
+     ```
 
-The [Release workflow](.github/workflows/release.yml) checks that the tag matches `manifest.json`, builds `just-marketplace-v1.1.0.zip`, and publishes a GitHub Release with it attached.
+The [Release workflow](.github/workflows/release.yml) checks that the tag matches `manifest.json`, builds `just-marketplace-v1.1.0.zip`, and attaches it to the release with install notes. It takes about a minute.
 
 ### Chrome Web Store
 
